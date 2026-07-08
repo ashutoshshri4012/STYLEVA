@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>STYLEVA Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- Background Overlay -->
+
+    <div class="overlay"></div>
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+
+            <img src="{% static 'images/logo.png' %}" alt="Logo">
+
+            <h2>STYLEVA</h2>
+            <h2 style="font-size: 18px;">STYLE & BEYOND</h2>
+
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="{% url 'dashboard' %}"
+                    class="{% if request.path == '/' %}active{% endif %}">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'products' %}"
+                    class="{% if '/products/' in request.path %}active{% endif %}">
+                    <i class="fa-solid fa-shirt"></i>
+                    <span>Products</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'customers' %}"
+                    class="{% if '/customers/' in request.path %}active{% endif %}">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Customers</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'stocks' %}"
+                    class="{% if '/stocks/' in request.path %}active{% endif %}">
+                    <i class="fa-solid fa-box"></i>
+                    <span>Stock</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'sales' %}"
+                    class="{% if '/sales/' in request.path %}active{% endif %}">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>Sales</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fa-solid fa-file"></i>
+                    <span>Reports</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>Admin Panel</span>
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+        {% block content %}
+
+        {% endblock %}
+
+    </div>
+
+</body>
+
+</html>

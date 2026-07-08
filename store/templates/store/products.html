@@ -1,0 +1,49 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+
+<div class="dashboard-header">
+    <h1>Products</h1>
+    <p>Manage all products</p>
+</div>
+
+<div class="table-card">
+
+    <div class="page-header">
+        <a href="/admin/store/product/add/" class="add-btn">+ Add Product</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for p in products %}
+            <tr>
+                <td>{{ p.id }}</td>
+                <td>{{ p.name }}</td>
+                <td>{{ p.category }}</td>
+                <td>₹{{ p.price }}</td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="4" style="text-align:center;">
+                    No Products Found
+                </td>
+            </tr>
+            {% endfor %}
+
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

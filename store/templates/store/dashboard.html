@@ -1,0 +1,124 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+
+<!-- Dashboard Header -->
+
+<div class="dashboard-header">
+
+    <h1>STYLEVA Dashboard</h1>
+
+    <p>Product • Customer • Stock • Sales Management System</p>
+
+</div>
+
+<!-- Dashboard Cards -->
+
+<div class="cards">
+
+    <!-- Products -->
+
+    <div class="card">
+
+        <div class="card-icon">
+            <i class="fa-solid fa-shirt"></i>
+        </div>
+
+        <div class="card-text">
+            <h3>Total Products</h3>
+            <h1>{{ total_products }}</h1>
+        </div>
+
+    </div>
+
+    <!-- Customers -->
+
+    <div class="card">
+
+        <div class="card-icon">
+            <i class="fa-solid fa-users"></i>
+        </div>
+
+        <div class="card-text">
+            <h3>Total Customers</h3>
+            <h1>{{ total_customers }}</h1>
+        </div>
+
+    </div>
+
+    <!-- Stock -->
+
+    <div class="card">
+
+        <div class="card-icon">
+            <i class="fa-solid fa-box"></i>
+        </div>
+
+        <div class="card-text">
+            <h3>Total Stock</h3>
+            <h1>{{ total_stock }}</h1>
+        </div>
+
+    </div>
+
+    <!-- Sales -->
+
+    <div class="card">
+
+        <div class="card-icon">
+            <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+
+        <div class="card-text">
+            <h3>Total Sales</h3>
+            <h1>{{ total_sales }}</h1>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Recent Sales Table -->
+
+
+
+<!-- Recent Sales Table -->
+
+<div class="table-card" style="margin-top:20px;">
+
+    <h2 class="recent-title">Recent Sales</h2>
+    <p class="recent-subtitle">Latest sales records</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Product</th>
+                <th>Customer</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for sale in sales %}
+            <tr>
+                <td>{{ sale.id }}</td>
+                <td>{{ sale.product.name }}</td>
+                <td>{{ sale.customer.name }}</td>
+                <td>{{ sale.quantity }}</td>
+                <td>₹{{ sale.total_amount }}</td>
+                 <td>{{ sale.sale_date|date:"d M Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align:center;color:white;">
+                    No Sales Found
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
+</div>
